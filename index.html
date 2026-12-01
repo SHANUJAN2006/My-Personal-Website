@@ -1,0 +1,1696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J. Shanujan | VLSI, Cloud, Software &amp; Inventory Showcase</title>
+  <meta name="description" content="Personal portfolio of J. Shanujan — VLSI & Chip Design Enthusiast (Verilog), Cloud Builder, Web App & Software Developer, Store keeper, with an interactive Inventory Management System showcase." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --indigo: #4f46e5;
+      --indigo-dark: #4338ca;
+      --sky: #0284c7;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: var(--font-sans); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display { font-family: var(--font-display); margin: 0; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar (3-zone contract) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links button {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+    .nav-links button:hover { color: var(--indigo); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+    .btn-primary { background: var(--indigo); color: #fff; }
+    .btn-primary:hover { background: var(--indigo-dark); }
+    .btn-amber { background: #fffbeb; color: #78350f; border-color: #fde68a; }
+    .btn-amber:hover { background: #fef3c7; }
+    .btn-amber-solid { background: var(--amber); color: #fff; }
+    .btn-amber-solid:hover { background: #b45309; }
+    .btn-emerald-solid { background: var(--emerald); color: #fff; }
+    .btn-emerald-solid:hover { background: #047857; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-muted { background: var(--surface-alt); color: var(--text); }
+    .btn-muted:hover { background: #e2e8f0; }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .mobile-drawer {
+      display: none;
+      padding: 12px 20px 16px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+      border: none;
+      background: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mobile-drawer button:hover { background: var(--surface-alt); }
+
+    /* Showcase Tab Bar */
+    .tab-strip {
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .tab-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: #e2e8f0;
+      border-radius: 12px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .segmented button.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Spectrum Top Line */
+    .spectrum-bar {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, #4f46e5, #0284c7, #059669, #d97706);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-wrap { padding: 48px 0 60px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 44px;
+      align-items: stretch;
+    }
+    .kicker { font-size: 13px; font-weight: 600; color: var(--text-light); margin-bottom: 10px; }
+    .hero-title {
+      font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
+      color: var(--text);
+    }
+    .role-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .c-indigo { color: #4338ca; }
+    .c-sky { color: #0369a1; }
+    .c-emerald { color: #047857; }
+    .c-amber { color: #b45309; }
+    .c-rose { color: #be123c; }
+    .sep { color: #cbd5e1; margin: 0 8px; }
+
+    .hero-bio {
+      margin-top: 20px;
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 62ch;
+    }
+    .hero-stack-note {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+    .hero-actions {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Portrait Frame + Small Corner Photo */
+    .portrait-outer {
+      border-radius: 18px;
+      padding: 6px;
+      background: linear-gradient(135deg, #4f46e5, #0284c7, #059669, #d97706);
+      display: flex;
+      min-height: 430px;
+    }
+    .portrait-inner {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portrait-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .portrait-fallback {
+      text-align: center;
+      color: #fff;
+      padding: 32px;
+    }
+    .portrait-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 145px;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.92), rgba(2, 6, 23, 0.45), transparent);
+      pointer-events: none;
+    }
+    .portrait-caption {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      right: 140px;
+      color: #fff;
+    }
+    .corner-photo-btn {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      width: 104px;
+      height: 136px;
+      padding: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      background: #1e293b;
+      cursor: pointer;
+      transition: transform 0.18s;
+    }
+    .corner-photo-btn:hover { transform: scale(1.05); }
+    .corner-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    /* 4-Col Discipline Strip */
+    .discipline-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-soft { background: var(--bg); }
+    .top-stripe { height: 6px; width: 100%; }
+    .bg-indigo { background: var(--indigo); }
+    .bg-sky { background: var(--sky); }
+    .bg-emerald { background: var(--emerald); }
+    .bg-amber { background: #f59e0b; }
+    .bg-rose { background: var(--rose); }
+
+    /* Sections */
+    .section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .section-white { background: #fff; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 6px;
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .edu-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+    .col-span-2 { grid-column: span 2; }
+    .col-span-3 { grid-column: span 3; }
+
+    .card-body { padding: 24px; }
+    .card-footer {
+      padding: 14px 24px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .metrics-row {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .edu-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Inventory Console Styles */
+    .console-wrap { padding: 36px 0 64px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .kpi-value { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin-top: 8px; }
+    .analytics-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin-top: 20px; }
+    .bar-track { height: 10px; background: #f1f5f9; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+    .alert-banner {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .toolbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .input, .select {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    .input-search { flex: 1; min-width: 220px; }
+    .table-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th {
+      background: var(--bg);
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-light);
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tr:hover td { background: #f8fafc; }
+    .status-ok { color: var(--emerald); font-weight: 600; font-size: 12px; }
+    .status-low { color: var(--amber); font-weight: 600; font-size: 12px; }
+    .status-crit { color: var(--rose); font-weight: 600; font-size: 12px; }
+
+    .mobile-floor-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #0f172a;
+      border: 4px solid #1e293b;
+      border-radius: 26px;
+      padding: 16px;
+    }
+    .mobile-floor-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .touch-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+    pre {
+      background: #020617;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .toast {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Footer */
+    footer {
+      background: #020617;
+      color: #cbd5e1;
+      padding: 40px 0;
+      margin-top: auto;
+    }
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .analytics-grid { grid-template-columns: 1fr; }
+      .discipline-grid, .grid-4, .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .col-span-2 { grid-column: span 3; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .topbar-cta-desktop { display: none; }
+      .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .grid-2, .edu-grid, .discipline-grid, .grid-4, .kpi-grid { grid-template-columns: 1fr; }
+      .col-span-2, .col-span-3 { grid-column: span 1; }
+      .portrait-caption { right: 20px; bottom: 158px; }
+    }
+  </style>
+</head>
+<body>
+<!-- Updated 4 Live Projects Grid (New GitHub Links Included) -->
+<style>
+    #exactLinksContainer, #exactLinksContainer a {
+        position: relative !important;
+        z-index: 9999 !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+    }
+    .shanu-proj-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-radius: 14px;
+        text-decoration: none !important;
+        color: white !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .shanu-proj-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    }
+    .shanu-proj-url {
+        font-size: 10px;
+        background: rgba(0, 0, 0, 0.25);
+        padding: 4px 8px;
+        border-radius: 6px;
+        margin-top: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-family: monospace;
+    }
+</style>
+
+<div id="exactLinksContainer" style="margin-top: 22px; width: 100%;">
+    <div style="font-size: 12px; font-weight: 800; color: #312e81; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 12px;">
+        🚀 FEATURED LIVE PROJECTS (CLICK TO OPEN)
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+        
+        <!-- PROJECT 01 -->
+        <a href="https://shanujan2006.github.io/Weather-Sensing-Chip-Design-AWS-Cloud-Hosted-/" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank'); return false;" class="shanu-proj-card" style="background: linear-gradient(135deg, #0f172a, #1d4ed8, #0284c7);">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="background: #facc15; color: #0f172a; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">PROJECT 01 · VLSI</span>
+                    <span style="font-size: 12px; font-weight: 700; color: #bae6fd;">3D View ↗</span>
+                </div>
+                <div style="font-size: 14px; font-weight: 700; margin-top: 8px; line-height: 1.3;">
+                    Weather-Sensing Chip Design (AWS)
+                </div>
+            </div>
+            <div class="shanu-proj-url">
+                shanujan2006.github.io/Weather-Sensing-Chip-Design...
+            </div>
+        </a>
+
+        <!-- PROJECT 02 -->
+        <a href="https://streamlit.app" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank'); return false;" class="shanu-proj-card" style="background: linear-gradient(135deg, #4c1d95, #7c3aed, #c026d3);">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="background: #ffffff; color: #6d28d9; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">PROJECT 02 · CLOUD</span>
+                    <span style="font-size: 12px; font-weight: 700; color: #fae8ff;">Open App ↗</span>
+                </div>
+                <div style="font-size: 14px; font-weight: 700; margin-top: 8px; line-height: 1.3;">
+                    NVCL Cloud Sales Pipeline
+                </div>
+            </div>
+            <div class="shanu-proj-url">
+                nvcl-cloud-sales-pipeline...streamlit.app
+            </div>
+        </a>
+
+        <!-- PROJECT 03 (Updated GitHub Link) -->
+        <a href="https://shanujan2006.github.io/1000-maths-trilingual-formulas-e-book/" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank'); return false;" class="shanu-proj-card" style="background: linear-gradient(135deg, #064e3b, #059669, #10b981);">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="background: #fef08a; color: #064e3b; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">PROJECT 03 · E-BOOK</span>
+                    <span style="font-size: 12px; font-weight: 700; color: #d1fae5;">Read Book ↗</span>
+                </div>
+                <div style="font-size: 14px; font-weight: 700; margin-top: 8px; line-height: 1.3;">
+                    1,000 Math Formulas Trilingual E-Book
+                </div>
+            </div>
+            <div class="shanu-proj-url">
+                shanujan2006.github.io/1000-maths-trilingual-formulas-e-book
+            </div>
+        </a>
+
+        <!-- PROJECT 04 -->
+        <a href="https://shanujan2006.github.io/Vatiyalingam-Co-curved-roofing-sheet-specification/" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank'); return false;" class="shanu-proj-card" style="background: linear-gradient(135deg, #7c2d12, #ea580c, #f59e0b);">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="background: #ffffff; color: #9a3412; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">PROJECT 04 · STORE</span>
+                    <span style="font-size: 12px; font-weight: 700; color: #ffedd5;">Quotation ↗</span>
+                </div>
+                <div style="font-size: 14px; font-weight: 700; margin-top: 8px; line-height: 1.3;">
+                    Vaitiyalingam & Co Roofing Specs
+                </div>
+            </div>
+            <div class="shanu-proj-url">
+                shanujan2006.github.io/Vatiyalingam-Co-curved...
+            </div>
+        </a>
+
+    </div>
+</div>
+
+<script>
+window.addEventListener('load', function() {
+    const box = document.getElementById('exactLinksContainer');
+    const h1Title = document.querySelector('h1');
+    if (box && h1Title && h1Title.parentElement) {
+        h1Title.parentElement.appendChild(box);
+    }
+});
+</script>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" onclick="switchMainView('portfolio')">J. Shanujan</a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button type="button" onclick="navToSection('about')">About</button>
+        <button type="button" onclick="navToSection('capabilities')">Skills &amp; Projects</button>
+        <button type="button" onclick="navToSection('education')">Education</button>
+        <button type="button" onclick="navToSection('achievements')">Achievements</button>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" id="topbarActionBtn" class="btn btn-primary topbar-cta-desktop" onclick="toggleMainView()">
+          Inventory Showcase
+        </button>
+        <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu" onclick="toggleMobileDrawer()">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <button type="button" onclick="navToSection('about')">About</button>
+      <button type="button" onclick="navToSection('capabilities')">Skills &amp; Projects</button>
+      <button type="button" onclick="navToSection('education')">Education</button>
+      <button type="button" onclick="navToSection('achievements')">Achievements</button>
+      <button type="button" style="background:var(--indigo); color:#fff; margin-top:8px;" onclick="toggleMainView(); toggleMobileDrawer()">
+        Open Inventory Showcase
+      </button>
+    </div>
+  </header>
+
+  <!-- Project Showcase Tab Bar -->
+  <div class="tab-strip">
+    <div class="container tab-strip-inner">
+      <div class="segmented" role="tablist">
+        <button type="button" id="tabPortfolio" class="active" onclick="switchMainView('portfolio')">Personal Portfolio</button>
+        <button type="button" id="tabInventory" onclick="switchMainView('inventory')">Project Showcase: Inventory System</button>
+      </div>
+      <span id="tabSubtitle" style="font-size:12px; color:var(--text-light);">Skills, Education &amp; Achievements</span>
+    </div>
+  </div>
+
+  <!-- VIEW 1: PERSONAL PORTFOLIO -->
+  <main id="portfolioView">
+    <!-- Hero Section -->
+    <section id="about" class="hero">
+      <div class="spectrum-bar"></div>
+      <div class="container hero-wrap">
+        <div class="hero-grid">
+          <div style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <p class="kicker">Personal Portfolio · Engineering &amp; Store Leadership</p>
+              <h1 class="hero-title">J. Shanujan</h1>
+
+              <div class="role-box">
+                <span class="c-indigo">VLSI &amp; Chip Design Enthusiast (Verilog)</span>
+                <span class="sep">|</span>
+                <span class="c-sky">Cloud Builder</span>
+                <span class="sep">|</span>
+                <span class="c-emerald">Web App &amp; Software Developer</span>
+                <span class="sep">|</span>
+                <span class="c-amber">Store keeper</span>
+              </div>
+
+              <p class="hero-bio">
+                Combining hardware-level precision in Verilog RTL design with Python, HTML, Artificial Intelligence (AI), cloud architecture, and full-stack software development. Currently serving as a Store Manager and avid football player—bringing teamwork, analytical speed, and operational discipline from the pitch to engineering.
+              </p>
+
+              <p class="hero-stack-note">
+                Core Stack: <strong style="color:var(--text)">Python · HTML · AI · Verilog</strong>
+                <span class="sep">|</span>
+                Sports: <strong class="c-emerald">Football Player</strong>
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" onclick="navToSection('capabilities')">
+                Explore Skills &amp; Projects →
+              </button>
+              <button type="button" class="btn btn-amber" onclick="switchMainView('inventory')">
+                Inventory Project Showcase
+              </button>
+              <a href="https://github.com/SHANUJAN2006" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/janarthanan-shanujan-495459427" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn ↗</a>
+              <a href="mailto:j.shanu2006@gmail.com" class="btn btn-outline">j.shanu2006@gmail.com</a>
+            </div>
+          </div>
+
+          <!-- Portrait + Clear Corner Office Photo -->
+          <div class="portrait-outer">
+            <div class="portrait-inner">
+              <img
+                src="shanujan-portrait.jpg"
+                alt="Portrait of J. Shanujan"
+                class="portrait-main-img"
+                onerror="this.style.display='none'; document.getElementById('portraitFallback').classList.remove('hidden');"
+              />
+              <div id="portraitFallback" class="portrait-fallback hidden">
+                <div class="font-display" style="font-size:48px; font-weight:800;">JS</div>
+                <div style="font-size:14px; color:#cbd5e1; margin-top:8px;">J. Shanujan</div>
+              </div>
+              <div class="portrait-scrim"></div>
+              <div class="portrait-caption">
+                <p style="font-size:12px; font-weight:600; color:#fcd34d;">VLSI · Cloud · Software · Store keeper</p>
+                <p class="font-display" style="font-size:19px; font-weight:700; margin-top:4px;">J. Shanujan</p>
+                <p style="font-size:12px; color:#e2e8f0; margin-top:2px;">Verilog RTL · Cloud Systems · Full-Stack Software</p>
+              </div>
+              <button type="button" class="corner-photo-btn" title="Click to enlarge office photo" onclick="openModal('officeLightbox')">
+                <img src="shanujan-office.jpg" alt="J. Shanujan at Store Manager desk" onerror="this.parentElement.style.display='none';" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Discipline Strip -->
+        <div class="discipline-grid">
+          <div class="card card-soft">
+            <div class="top-stripe bg-indigo"></div>
+            <div class="card-body" style="padding:18px;">
+              <p class="mono c-indigo" style="font-size:12px; font-weight:600;">01.</p>
+              <h2 style="font-size:16px; font-weight:700; margin-top:4px;">VLSI &amp; Chip Design</h2>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">Verilog HDL · Synchronous FSMs · ALU Datapaths · Verification</p>
+            </div>
+          </div>
+          <div class="card card-soft">
+            <div class="top-stripe bg-sky"></div>
+            <div class="card-body" style="padding:18px;">
+              <p class="mono c-sky" style="font-size:12px; font-weight:600;">02.</p>
+              <h2 style="font-size:16px; font-weight:700; margin-top:4px;">Cloud Builder</h2>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">Serverless APIs · Cloud Infrastructure · Automated Alert Pipelines</p>
+            </div>
+          </div>
+          <div class="card card-soft">
+            <div class="top-stripe bg-emerald"></div>
+            <div class="card-body" style="padding:18px;">
+              <p class="mono c-emerald" style="font-size:12px; font-weight:600;">03.</p>
+              <h2 style="font-size:16px; font-weight:700; margin-top:4px;">Web, Python &amp; AI</h2>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">Python · HTML · AI Workflows · TypeScript · React Web Apps</p>
+            </div>
+          </div>
+          <div class="card card-soft">
+            <div class="top-stripe bg-amber"></div>
+            <div class="card-body" style="padding:18px;">
+              <p class="mono c-amber" style="font-size:12px; font-weight:600;">04.</p>
+              <h2 style="font-size:16px; font-weight:700; margin-top:4px;">Store Operations</h2>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">Store keeper · Inventory Control &amp; Reorder Automation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Projects Section -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="c-sky" style="font-size:12px; font-weight:600;">Skills &amp; Engineering Portfolio</p>
+            <h2 class="section-title">Core Skills &amp; Featured Work</h2>
+          </div>
+          <div class="segmented" id="projectFilters">
+            <button type="button" class="active" onclick="filterProjects('all', this)">All Work</button>
+            <button type="button" onclick="filterProjects('indigo', this)">VLSI / Verilog</button>
+            <button type="button" onclick="filterProjects('sky', this)">Cloud</button>
+            <button type="button" onclick="filterProjects('emerald', this)">Web &amp; Software</button>
+            <button type="button" onclick="filterProjects('amber', this)">Store Ops</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:28px;">
+          <div class="card"><div class="card-body" style="padding:18px;"><h3 class="c-indigo" style="font-size:13px; font-weight:700;">VLSI &amp; Silicon</h3><p style="font-size:12px; color:var(--text-muted); margin-top:8px;">Verilog HDL · RTL Synthesis · Finite State Machines · ALU Design · Testbenches</p></div></div>
+          <div class="card"><div class="card-body" style="padding:18px;"><h3 class="c-sky" style="font-size:13px; font-weight:700;">AI, Python &amp; Cloud</h3><p style="font-size:12px; color:var(--text-muted); margin-top:8px;">Python · Artificial Intelligence (AI) · Cloud Architecture · Serverless APIs · Automation</p></div></div>
+          <div class="card"><div class="card-body" style="padding:18px;"><h3 class="c-emerald" style="font-size:13px; font-weight:700;">Web &amp; Software</h3><p style="font-size:12px; color:var(--text-muted); margin-top:8px;">HTML · CSS · TypeScript · React · Node.js · Responsive Mobile Systems</p></div></div>
+          <div class="card"><div class="card-body" style="padding:18px;"><h3 class="c-amber" style="font-size:13px; font-weight:700;">Store Management</h3><p style="font-size:12px; color:var(--text-muted); margin-top:8px;">Inventory Control · Supplier Lead Times · Reorder Automation · Team Operations</p></div></div>
+        </div>
+
+        <div class="grid-2" id="projectsGrid" style="margin-top:28px;">
+          <article class="card project-card" data-cat="indigo">
+            <div>
+              <div class="top-stripe bg-indigo"></div>
+              <div class="card-body">
+                <span class="c-indigo" style="font-size:12px; font-weight:600;">VLSI &amp; Chip Design</span>
+                <h3 style="font-size:21px; font-weight:700; margin-top:10px;">8-Bit Pipelined ALU &amp; SPI Controller in Verilog HDL</h3>
+                <p style="font-size:12px; color:var(--text-light); margin-top:4px;">RTL Synthesis · Synchronous FSM · Testbench Verification</p>
+                <p style="font-size:14px; color:var(--text-muted); margin-top:14px;">Designed modular RTL blocks in Verilog featuring a zero-flag/carry-flag arithmetic logic unit and synchronous finite state machine controller with self-checking simulation testbenches.</p>
+                <div class="metrics-row">
+                  <div><p style="font-size:11px; color:var(--text-light);">HDL</p><strong style="font-size:12px;">Verilog-2001</strong></div>
+                  <div><p style="font-size:11px; color:var(--text-light);">Clock</p><strong style="font-size:12px;">Synchronous</strong></div>
+                  <div><p style="font-size:11px; color:var(--text-light);">Coverage</p><strong style="font-size:12px;">100% Pass</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="c-indigo" style="background:none; border:none; font-weight:600; cursor:pointer; padding:0;" onclick="openModal('verilogModal')">Inspect Verilog RTL →</button>
+              <a href="https://github.com/SHANUJAN2006" target="_blank" rel="noopener noreferrer" style="color:var(--text-light);">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card project-card" data-cat="sky">
+            <div>
+              <div class="top-stripe bg-sky"></div>
+              <div class="card-body">
+                <span class="c-sky" style="font-size:12px; font-weight:600;">Cloud Architecture</span>
+                <h3 style="font-size:21px; font-weight:700; margin-top:10px;">Event-Driven Cloud Alert &amp; Inventory Sync Engine</h3>
+                <p style="font-size:12px; color:var(--text-light); margin-top:4px;">Serverless APIs · Cloud Storage · Automated Webhooks</p>
+                <p style="font-size:14px; color:var(--text-muted); margin-top:14px;">Built resilient cloud deployment blueprints that stream real-time stock telemetry, evaluate reorder thresholds automatically, and notify procurement teams across mobile and desktop endpoints.</p>
+                <div class="metrics-row">
+                  <div><p style="font-size:11px; color:var(--text-light);">Architecture</p><strong style="font-size:12px;">Cloud-Native</strong></div>
+                  <div><p style="font-size:11px; color:var(--text-light);">Latency</p><strong style="font-size:12px;">Real-Time</strong></div>
+                  <div><p style="font-size:11px; color:var(--text-light);">Access</p><strong style="font-size:12px;">Multi-Device</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span style="color:var(--text-muted);">Cloud Automation Blueprint</span>
+              <a href="https://github.com/SHANUJAN2006" target="_blank" rel="noopener noreferrer" style="color:var(--text-light);">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card project-card" data-cat="emerald">
+            <div>
+              <div class="top-stripe bg-emerald"></div>
+              <div class="card-body">
+                <span class="c-emerald" style="font-size:12px; font-weight:600;">Web &amp; Software Apps</span>
+                <h3 style="font-size:21px; font-weight:700; margin-top:10px;">Full-Stack Operational Dashboards &amp; Business Software</h3>
+                <p style="font-size:12px; color:var(--text-light); margin-top:4px;">Python · HTML · React · TypeScript · Mobile-First UX</p>
+                <p style="font-size:14px; color:var(--text-muted); margin-top:14px;">Engineered fast, accessible web and desktop software tailored for commercial teams—turning complex spreadsheets into responsive mobile-ready interfaces with instant search and CSV reporting.</p>
+                <div class="metrics-row">
+                  <div><p style="font-size:11px; color:var(--text-light);">Stack</p><strong style="font-size:12px;">Python + Web</strong></div>
+                  <div><p style="font-size:11px; color:var(--text-light);">Access</p><strong style="font-size:12px;">Mobile + Web</strong></div>
+                  <div><p style="font-size:11px; color:var(--text-light);">Exports</p><strong style="font-size:12px;">CSV Ready</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span style="color:var(--text-muted);">Responsive Business Software</span>
+              <a href="https://github.com/SHANUJAN2006" target="_blank" rel="noopener noreferrer" style="color:var(--text-light);">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card project-card" data-cat="amber">
+            <div>
+              <div class="top-stripe bg-amber"></div>
+              <div class="card-body">
+                <span class="c-amber" style="font-size:12px; font-weight:600;">Store Management</span>
+                <h3 style="font-size:21px; font-weight:700; margin-top:10px;">Vatiyalingam &amp; Co Smart Inventory &amp; Reorder Platform</h3>
+                <p style="font-size:12px; color:var(--text-light); margin-top:4px;">Live Operations · Automated Reordering · Analytics</p>
+                <p style="font-size:14px; color:var(--text-muted); margin-top:14px;">Custom-built store management system actively solving stockout prevention, supplier lead-time tracking, and real-time valuation analytics for Vatiyalingam &amp; Co.</p>
+                <div class="metrics-row">
+                  <div><p style="font-size:11px; color:var(--text-light);">Company</p><strong style="font-size:12px;">Vatiyalingam &amp; Co</strong></div>
+                  <div><p style="font-size:11px; color:var(--text-light);">Role</p><strong style="font-size:12px;">Store keeper</strong></div>
+                  <div><p style="font-size:11px; color:var(--text-light);">Mode</p><strong style="font-size:12px;">Showcase Tab</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="c-amber" style="background:none; border:none; font-weight:700; cursor:pointer; padding:0;" onclick="switchMainView('inventory')">Open Live Project Showcase Tab →</button>
+              <a href="https://github.com/SHANUJAN2006" target="_blank" rel="noopener noreferrer" style="color:var(--text-light);">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="c-indigo" style="font-size:12px; font-weight:600;">Academic Foundation</p>
+            <h2 class="section-title">Education &amp; Formal Qualifications</h2>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); max-width:420px;">
+            Structured training spanning international computing standards, organizational HRM, Google certification, and school qualifications.
+          </p>
+        </div>
+
+        <div class="edu-grid" style="margin-top:32px;">
+          <article class="card card-soft col-span-2">
+            <div>
+              <div class="top-stripe bg-indigo"></div>
+              <div class="card-body">
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span class="c-indigo" style="font-weight:600;">International Level</span><span class="mono" style="color:var(--text-light);">01</span></div>
+                <div style="display:flex; gap:12px; margin-top:16px;">
+                  <div class="edu-icon bg-indigo">NC</div>
+                  <div>
+                    <h3 style="font-size:19px; font-weight:700;">NCC Education</h3>
+                    <p style="font-size:13px; font-weight:600; color:var(--text-muted); margin-top:4px;">International Level Computing Qualification</p>
+                  </div>
+                </div>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:14px;">Software Engineering, Computer Systems, Database Design &amp; Applied Computing</p>
+              </div>
+            </div>
+            <div class="card-footer"><span style="color:var(--text-light);">Verified Academic Track</span><strong class="c-indigo">Completed / Active</strong></div>
+          </article>
+
+          <article class="card card-soft col-span-2">
+            <div>
+              <div class="top-stripe bg-sky"></div>
+              <div class="card-body">
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span class="c-sky" style="font-weight:600;">HRM &amp; IT Track</span><span class="mono" style="color:var(--text-light);">02</span></div>
+                <div style="display:flex; gap:12px; margin-top:16px;">
+                  <div class="edu-icon bg-sky">OU</div>
+                  <div>
+                    <h3 style="font-size:19px; font-weight:700;">The Open University</h3>
+                    <p style="font-size:13px; font-weight:600; color:var(--text-muted); margin-top:4px;">Human Resource Management &amp; Information Technology</p>
+                  </div>
+                </div>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:14px;">Enterprise Operations, Team Leadership, Information Systems &amp; Organizational Analytics</p>
+              </div>
+            </div>
+            <div class="card-footer"><span style="color:var(--text-light);">Verified Academic Track</span><strong class="c-sky">Completed / Active</strong></div>
+          </article>
+
+          <article class="card card-soft col-span-2">
+            <div>
+              <div class="top-stripe bg-emerald"></div>
+              <div class="card-body">
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span class="c-emerald" style="font-weight:600;">Advanced Certificate in IT</span><span class="mono" style="color:var(--text-light);">03</span></div>
+                <div style="display:flex; gap:12px; margin-top:16px;">
+                  <div class="edu-icon bg-emerald">IT</div>
+                  <div>
+                    <h3 style="font-size:19px; font-weight:700;">Ministry of Education (ITDLH)</h3>
+                    <p style="font-size:13px; font-weight:600; color:var(--text-muted); margin-top:4px;">Advanced Certificate in Information Technology</p>
+                  </div>
+                </div>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:14px;">Core Programming, Systems Administration, Networking &amp; Productivity Architectures</p>
+              </div>
+            </div>
+            <div class="card-footer"><span style="color:var(--text-light);">Verified Academic Track</span><strong class="c-emerald">Completed / Active</strong></div>
+          </article>
+
+          <article class="card card-soft col-span-3">
+            <div>
+              <div class="top-stripe bg-amber"></div>
+              <div class="card-body">
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span class="c-amber" style="font-weight:600;">Google Certificate</span><span class="mono" style="color:var(--text-light);">04</span></div>
+                <div style="display:flex; gap:12px; margin-top:16px;">
+                  <div class="edu-icon bg-amber">G</div>
+                  <div>
+                    <h3 style="font-size:19px; font-weight:700;">Google</h3>
+                    <p style="font-size:13px; font-weight:600; color:var(--text-muted); margin-top:4px;">Google Certified Professional Track</p>
+                  </div>
+                </div>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:14px;">Cloud Foundations, Applied AI Workflows, IT Support &amp; Modern Digital Tools</p>
+              </div>
+            </div>
+            <div class="card-footer"><span style="color:var(--text-light);">Verified Certification Track</span><strong class="c-amber">Completed</strong></div>
+          </article>
+
+          <article class="card card-soft col-span-3">
+            <div>
+              <div class="top-stripe bg-rose"></div>
+              <div class="card-body">
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span class="c-rose" style="font-weight:600;">School Education · O/L &amp; A/L</span><span class="mono" style="color:var(--text-light);">05</span></div>
+                <div style="display:flex; gap:12px; margin-top:16px;">
+                  <div class="edu-icon bg-rose">VT</div>
+                  <div>
+                    <h3 style="font-size:19px; font-weight:700;">Vavuniya Tamil Madhya Maha Vidyalayam</h3>
+                    <p style="font-size:13px; font-weight:600; color:var(--text-muted); margin-top:4px;">G.C.E. O/L &amp; G.C.E. A/L (fininshed)
+					
+					
+					</p>
+                  </div>
+                </div>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:14px;">Completed secondary and collegiate G.C.E. Ordinary Level and Advanced Level education at Vavuniya Tamil Madhya Maha Vidyalayam.</p>
+              </div>
+            </div>
+            <div class="card-footer"><span style="color:var(--text-light);">Verified School Track</span><strong class="c-rose">Completed</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Personal Interests -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="c-emerald" style="font-size:12px; font-weight:600;">Milestones &amp; Recognition</p>
+            <h2 class="section-title">Key Achievements &amp; Impact</h2>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); max-width:420px;">
+            Practical milestones across digital hardware design, Python/AI software, store leadership, and football athletics.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-top:32px;">
+          <article class="card">
+            <div><div class="top-stripe bg-amber"></div><div class="card-body"><span class="c-amber" style="font-size:12px; font-weight:600;">Store Operations &amp; Automation</span><h3 style="font-size:20px; font-weight:700; margin-top:8px;">Inventory Modernization at Vatiyalingam &amp; Co</h3><p style="font-size:14px; color:var(--text-muted); margin-top:10px;">Designed and deployed a real-time stock tracking and automated reordering workflow as Store Manager—eliminating manual stock count delays and surfacing threshold alerts before stockouts occur.</p></div></div>
+            <div class="card-footer"><span>Live interactive system in Project Showcase tab</span><button type="button" class="c-amber" style="background:none; border:none; font-weight:700; cursor:pointer;" onclick="switchMainView('inventory')">Open Showcase →</button></div>
+          </article>
+
+          <article class="card">
+            <div><div class="top-stripe bg-indigo"></div><div class="card-body"><span class="c-indigo" style="font-size:12px; font-weight:600;">VLSI &amp; Hardware Engineering</span><h3 style="font-size:20px; font-weight:700; margin-top:8px;">Verified Verilog RTL Datapath &amp; FSM Modules</h3><p style="font-size:14px; color:var(--text-muted); margin-top:10px;">Built modular 8-bit arithmetic logic units and synchronous finite state machine controllers in Verilog HDL with self-checking simulation testbenches.</p></div></div>
+            <div class="card-footer"><span>100% testbench vector verification</span><a href="https://github.com/SHANUJAN2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+          </article>
+
+          <article class="card">
+            <div><div class="top-stripe bg-emerald"></div><div class="card-body"><span class="c-emerald" style="font-size:12px; font-weight:600;">Sports &amp; Teamwork</span><h3 style="font-size:20px; font-weight:700; margin-top:8px;">Football Player</h3><p style="font-size:14px; color:var(--text-muted); margin-top:10px;">Active football player who thrives on match-day strategy, fast coordination, stamina, and collaborative team leadership on and off the pitch.</p></div></div>
+            <div class="card-footer"><span>Athletics &amp; Field Strategy</span><strong class="c-emerald">Active Player</strong></div>
+          </article>
+
+          <article class="card">
+            <div><div class="top-stripe bg-sky"></div><div class="card-body"><span class="c-sky" style="font-size:12px; font-weight:600;">Applied Programming &amp; Intelligence</span><h3 style="font-size:20px; font-weight:700; margin-top:8px;">Python, HTML &amp; AI Builder</h3><p style="font-size:14px; color:var(--text-muted); margin-top:10px;">Skilled in Python scripting, semantic HTML web structure, and Artificial Intelligence workflows to build smart automation and interactive interfaces.</p></div></div>
+            <div class="card-footer"><span>Multi-stack engineering versatility</span><a href="https://www.linkedin.com/in/janarthanan-shanujan-495459427" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: VATIYALINGAM & CO INVENTORY SHOWCASE -->
+  <main id="inventoryView" class="hidden">
+    <div class="container console-wrap">
+      <div class="card">
+        <div class="top-stripe" style="background:linear-gradient(90deg, #d97706, #059669, #4f46e5);"></div>
+        <div class="card-body" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+          <div>
+            <p class="c-amber" style="font-size:12px; font-weight:600;">Vatiyalingam &amp; Co · Store Operations Platform</p>
+            <h2 style="font-size:26px; font-weight:700; margin-top:4px;">Inventory Management &amp; Reorder Console</h2>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Real-time stock tracking, automated threshold alerts, purchase order generation, and mobile floor access.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <div class="segmented">
+              <button type="button" id="btnDesktopMode" class="active" onclick="setFloorMode(false)">Desktop Grid</button>
+              <button type="button" id="btnMobileMode" onclick="setFloorMode(true)">Mobile Floor Access</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openModal('addSkuModal')">+ Add SKU</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportCsv()">Export CSV</button>
+            <button type="button" class="btn btn-muted btn-sm" onclick="switchMainView('portfolio')">Back to Portfolio</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toastBox" class="toast hidden">
+        <span id="toastMsg"></span>
+        <button type="button" style="background:none; border:none; color:#cbd5e1; cursor:pointer; font-size:12px;" onclick="this.parentElement.classList.add('hidden')">Dismiss</button>
+      </div>
+
+      <div id="alertBanner" class="alert-banner hidden">
+        <div>
+          <strong id="alertBannerTitle" style="font-size:14px;"></strong>
+          <p id="alertBannerSub" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="setConsoleTab('alerts')">Review Alert Queue</button>
+          <button type="button" class="btn btn-amber-solid btn-sm" onclick="autoOrderAllAlerts()">Auto-Generate POs</button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <button type="button" class="kpi-card" onclick="quickFilter('all')">
+          <span style="font-size:12px; color:var(--text-light);">Active Catalog SKUs</span>
+          <div id="kpiSkus" class="kpi-value tabular">0</div>
+          <div id="kpiCap" style="font-size:12px; color:var(--text-muted); margin-top:4px;">0% filled</div>
+        </button>
+        <div class="kpi-card" style="cursor:default;">
+          <span style="font-size:12px; color:var(--text-light);">Real-Time Stock Valuation</span>
+          <div id="kpiVal" class="kpi-value tabular">LKR 0</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Across 5 store categories</div>
+        </div>
+        <button type="button" class="kpi-card" onclick="quickFilter('reorder')">
+          <span style="font-size:12px; color:var(--text-light);">Automated Reorder Alerts</span>
+          <div id="kpiAlerts" class="kpi-value tabular">0</div>
+          <div id="kpiAlertBreak" style="font-size:12px; color:var(--text-muted); margin-top:4px;">0 critical · 0 low</div>
+        </button>
+        <div class="kpi-card" style="cursor:default;">
+          <span style="font-size:12px; color:var(--text-light);">Open Purchase Orders</span>
+          <div id="kpiPos" class="kpi-value tabular">0</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Awaiting supplier delivery</div>
+        </div>
+      </div>
+
+      <!-- Analytics Panels -->
+      <div class="analytics-grid">
+        <div class="card"><div class="card-body">
+          <h3 style="font-size:16px; font-weight:700;">Inventory Valuation by Category</h3>
+          <div id="categoryBars" style="margin-top:16px; display:flex; flex-direction:column; gap:12px;"></div>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3 style="font-size:16px; font-weight:700;">Stock Health &amp; Threshold Monitor</h3>
+          <div id="healthBar" style="display:flex; height:12px; border-radius:999px; overflow:hidden; background:#f1f5f9; margin-top:16px;"></div>
+          <div id="healthRows" style="margin-top:18px; display:flex; flex-direction:column; gap:10px;"></div>
+        </div></div>
+      </div>
+
+      <!-- Console Sub-Tabs -->
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:24px 0 16px;">
+        <div class="segmented" id="consoleTabs">
+          <button type="button" class="active" data-tab="stock" onclick="setConsoleTab('stock')">Stock Tracking</button>
+          <button type="button" data-tab="alerts" onclick="setConsoleTab('alerts')">Reorder Alerts</button>
+          <button type="button" data-tab="orders" onclick="setConsoleTab('orders')">Purchase Orders</button>
+          <button type="button" data-tab="ledger" onclick="setConsoleTab('ledger')">Movement Ledger</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetDemoData()">Reset Demo Data</button>
+      </div>
+
+      <!-- TAB: STOCK TRACKING -->
+      <div id="tabPanelStock">
+        <div class="toolbar">
+          <input type="search" id="searchInput" class="input input-search" placeholder="Search SKU, item name, supplier, or aisle..." oninput="renderInventory()" />
+          <select id="categorySelect" class="select" onchange="renderInventory()">
+            <option value="all">All Categories</option>
+            <option value="Electrical &amp; Wiring">Electrical &amp; Wiring</option>
+            <option value="Hardware &amp; Fasteners">Hardware &amp; Fasteners</option>
+            <option value="Packaging &amp; Dispatch">Packaging &amp; Dispatch</option>
+            <option value="Tools &amp; Safety">Tools &amp; Safety</option>
+            <option value="Plumbing &amp; Fittings">Plumbing &amp; Fittings</option>
+          </select>
+          <div class="segmented" id="statusFilterBtns">
+            <button type="button" class="active" onclick="setStatusFilter('all', this)">All</button>
+            <button type="button" onclick="setStatusFilter('reorder', this)">Needs Reorder</button>
+            <button type="button" onclick="setStatusFilter('critical', this)">Critical</button>
+            <button type="button" onclick="setStatusFilter('optimal', this)">Optimal</button>
+          </div>
+        </div>
+
+        <div id="desktopTableWrap" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU &amp; Item</th>
+                <th>Category &amp; Bin</th>
+                <th style="text-align:right;">Stock / Threshold</th>
+                <th>Health</th>
+                <th style="text-align:right;">Value</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="mobileFloorWrap" class="mobile-floor-shell hidden">
+          <div style="color:#fff; display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px solid #334155;">
+            <div>
+              <div class="mono" style="font-size:11px; color:#fbbf24;">VATIYALINGAM &amp; CO · FLOOR APP</div>
+              <div class="font-display" style="font-size:16px; font-weight:700;">Mobile Stock Scanner</div>
+            </div>
+            <span id="mobileSkuCount" class="mono" style="font-size:12px; color:#94a3b8;"></span>
+          </div>
+          <div id="mobileFloorCards" style="max-height:580px; overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- TAB: REORDER ALERTS -->
+      <div id="tabPanelAlerts" class="card hidden">
+        <div class="card-body" style="border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700;">Automated Reordering Alert Queue</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Items below safety reorder thresholds</p>
+          </div>
+          <button type="button" class="btn btn-amber-solid btn-sm" onclick="autoOrderAllAlerts()">Auto-Order All Unordered</button>
+        </div>
+        <div id="alertsList"></div>
+      </div>
+
+      <!-- TAB: PURCHASE ORDERS -->
+      <div id="tabPanelOrders" class="card hidden">
+        <div class="card-body" style="border-bottom:1px solid var(--border);">
+          <h3 style="font-size:18px; font-weight:700;">Purchase Orders &amp; Delivery Receiving</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Mark deliveries received to automatically restock inventory</p>
+        </div>
+        <div id="ordersList"></div>
+      </div>
+
+      <!-- TAB: MOVEMENT LEDGER -->
+      <div id="tabPanelLedger" class="card hidden">
+        <div class="card-body" style="border-bottom:1px solid var(--border);">
+          <h3 style="font-size:18px; font-weight:700;">Real-Time Stock Movement Ledger</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Chronological audit log of dispatches, intakes, and deliveries</p>
+        </div>
+        <div id="ledgerList"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="font-display" style="font-size:18px; font-weight:700; color:#fff;">J. Shanujan</p>
+          <p style="font-size:12px; color:#94a3b8; margin-top:4px;">VLSI &amp; Chip Design (Verilog) · Cloud Builder · Web &amp; Software Developer · Store Manager at Vatiyalingam &amp; Co</p>
+        </div>
+        <div style="display:flex; gap:18px; font-size:13px; flex-wrap:wrap;">
+          <a href="https://github.com/SHANUJAN2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/janarthanan-shanujan-495459427" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="mailto:j.shanu2006@gmail.com">j.shanu2006@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 J. Shanujan. Portfolio &amp; Vatiyalingam &amp; Co Operations Showcase.</span>
+        <span>NCC Education · Open University · ITDLH · Google · Vavuniya T.M.M.V.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: VERILOG RTL -->
+  <div id="verilogModal" class="modal-backdrop hidden" onclick="closeModal('verilogModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="top-stripe bg-indigo"></div>
+      <div class="card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:20px; font-weight:700;">8-Bit Pipelined ALU Core (Verilog HDL)</h3>
+          <button type="button" class="btn btn-muted btn-sm" onclick="closeModal('verilogModal')">✕</button>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin:10px 0 14px;">Synchronous RTL module supporting arithmetic/logical opcodes with carry and zero flags.</p>
+<pre>module alu_8bit_core #(parameter WIDTH = 8) (
+  input  wire             clk,
+  input  wire             rst_n,
+  input  wire [WIDTH-1:0] a,
+  input  wire [WIDTH-1:0] b,
+  input  wire [2:0]       opcode,
+  output reg  [WIDTH-1:0] result,
+  output reg              zero_flag,
+  output reg              carry_flag
+);
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      result &lt;= {WIDTH{1'b0}}; zero_flag &lt;= 1'b1; carry_flag &lt;= 1'b0;
+    end else begin
+      case (opcode)
+        3'b000: {carry_flag, result} &lt;= a + b;
+        3'b001: {carry_flag, result} &lt;= a - b;
+        3'b010: begin result &lt;= a &amp; b; carry_flag &lt;= 1'b0; end
+        3'b011: begin result &lt;= a | b; carry_flag &lt;= 1'b0; end
+        3'b100: begin result &lt;= a ^ b; carry_flag &lt;= 1'b0; end
+        default: begin result &lt;= a; carry_flag &lt;= 1'b0; end
+      endcase
+      zero_flag &lt;= (result == {WIDTH{1'b0}});
+    end
+  end
+endmodule</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: OFFICE PHOTO LIGHTBOX -->
+  <div id="officeLightbox" class="modal-backdrop hidden" onclick="closeModal('officeLightbox')">
+    <div class="modal-box" style="max-width:460px; background:#0f172a; color:#fff;" onclick="event.stopPropagation()">
+      <img src="shanujan-office.jpg" alt="J. Shanujan at office desk" style="width:100%; display:block; max-height:78vh; object-fit:contain;" />
+      <div style="padding:14px 18px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+        <span>J. Shanujan · Store Operations &amp; Management</span>
+        <button type="button" class="btn btn-muted btn-sm" onclick="closeModal('officeLightbox')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADJUST STOCK -->
+  <div id="adjustModal" class="modal-backdrop hidden" onclick="closeModal('adjustModal')">
+    <div class="modal-box" style="max-width:430px;" onclick="event.stopPropagation()">
+      <div class="card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 id="adjTitle" style="font-size:18px; font-weight:700;">Update Stock Level</h3>
+          <button type="button" class="btn btn-muted btn-sm" onclick="closeModal('adjustModal')">✕</button>
+        </div>
+        <p id="adjItemName" style="font-size:13px; color:var(--text-muted); margin-top:8px;"></p>
+        <div style="margin-top:14px; display:flex; flex-direction:column; gap:12px;">
+          <select id="adjDir" class="select">
+            <option value="out">Stock Out (Dispatch / Sale)</option>
+            <option value="in">Stock In (Receive / Restock)</option>
+          </select>
+          <input id="adjQty" type="number" min="1" value="5" class="input" placeholder="Quantity" />
+          <input id="adjNote" type="text" class="input" placeholder="Reference note (e.g., Invoice #904)" />
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-muted btn-sm" onclick="closeModal('adjustModal')">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="submitAdjust()">Save Adjustment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD SKU -->
+  <div id="addSkuModal" class="modal-backdrop hidden" onclick="closeModal('addSkuModal')">
+    <div class="modal-box" style="max-width:480px;" onclick="event.stopPropagation()">
+      <div class="card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:18px; font-weight:700;">Add New SKU — Vatiyalingam &amp; Co</h3>
+          <button type="button" class="btn btn-muted btn-sm" onclick="closeModal('addSkuModal')">✕</button>
+        </div>
+        <div style="margin-top:14px; display:grid; gap:10px;">
+          <input id="newSku" class="input" placeholder="SKU Code (e.g. VCO-EL-601)" />
+          <input id="newName" class="input" placeholder="Item Name" />
+          <select id="newCat" class="select">
+            <option>Electrical &amp; Wiring</option>
+            <option>Hardware &amp; Fasteners</option>
+            <option>Packaging &amp; Dispatch</option>
+            <option>Tools &amp; Safety</option>
+            <option>Plumbing &amp; Fittings</option>
+          </select>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <input id="newStock" type="number" class="input" value="25" placeholder="Stock" />
+            <input id="newMin" type="number" class="input" value="15" placeholder="Reorder At" />
+            <input id="newMax" type="number" class="input" value="80" placeholder="Max" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input id="newPrice" type="number" class="input" value="2500" placeholder="Unit Price (LKR)" />
+            <input id="newUnit" class="input" value="Units" placeholder="Unit (Boxes/Coils)" />
+          </div>
+          <input id="newSupplier" class="input" placeholder="Supplier Name" />
+          <input id="newAisle" class="input" value="Aisle A · Shelf 01" placeholder="Aisle Location" />
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+            <button type="button" class="btn btn-muted btn-sm" onclick="closeModal('addSkuModal')">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="submitNewSku()">Add SKU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+   
+   
+  </script>
+</body>
+<!-- Universal Fix for All Header & Tab Buttons + Store Keeper Rename -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+ 
+    document.querySelectorAll('p, span, div, h1, h2, h3').forEach(el => {
+        if (el.children.length === 0 && el.textContent.includes('Store Manager')) {
+            el.textContent = el.textContent.replace(/Store Manager/g, 'Store Keeper');
+        }
+    });
+
+
+    const findInventorySection = () => {
+        return document.getElementById('inventory') || 
+               document.getElementById('inventoryView') ||
+               Array.from(document.querySelectorAll('section, div')).find(el => 
+                   el.id && el.id.toLowerCase().includes('inventory')
+               ) ||
+               Array.from(document.querySelectorAll('h2, h3')).find(el => 
+                   el.textContent.includes('Inventory Management')
+               )?.closest('section, div[class*="view"], div[class*="container"]');
+    };
+
+    const findPortfolioSection = () => {
+        return document.getElementById('portfolio') || 
+               document.getElementById('portfolioView') ||
+               document.querySelector('main');
+    };
+
+    
+    document.querySelectorAll('button, a').forEach(btn => {
+        const text = btn.textContent.trim();
+
+    
+        if (text.includes('Inventory Showcase') || text.includes('Project Showcase: Inventory System')) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const inv = findInventorySection();
+                if (inv) {
+                    inv.style.display = 'block';
+                    inv.classList.remove('hidden');
+                    inv.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    window.scrollTo({ top: document.body.scrollHeight / 2, behavior: 'smooth' });
+                }
+            }, true);
+        }
+
+     
+        if (text === 'Personal Portfolio' || text === 'J. Shanujan') {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, true);
+        }
+
+        /
+        const navMap = {
+            'About': ['about', 'J. Shanujan'],
+            'Skills & Projects': ['capabilities', 'skills', 'projects', 'Core Skills', 'Featured'],
+            'Education': ['education', 'Education'],
+            'Achievements': ['achievements', 'Achievements']
+        };
+
+        if (navMap[text]) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const keywords = navMap[text];
+               
+                let target = null;
+                for (let key of keywords) {
+                    target = document.getElementById(key);
+                    if (target) break;
+                }
+                
+               
+                if (!target) {
+                    target = Array.from(document.querySelectorAll('h1, h2, h3, section')).find(el => 
+                        keywords.some(k => el.textContent.includes(k))
+                    );
+                }
+
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, true);
+        }
+    });
+});
+</script>
+<script>
+document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    
+    const text = btn.textContent.trim();
+    const validFilters = ['All Work', 'VLSI / Verilog', 'Cloud', 'Web & Software', 'Store Ops'];
+    if (!validFilters.includes(text)) return;
+
+    document.querySelectorAll('button').forEach(b => {
+        if (validFilters.includes(b.textContent.trim())) {
+            b.style.backgroundColor = '#f1f5f9';
+            b.style.color = '#334155';
+        }
+    });
+    btn.style.backgroundColor = '#0f172a';
+    btn.style.color = '#ffffff';
+
+   
+    const allHeadings = document.querySelectorAll('h2, h3, h4');
+    allHeadings.forEach(h => {
+        const title = h.textContent;
+        let card = h.closest('article') || h.parentElement;
+        if (card && card.parentElement && card.parentElement.children.length >= 2) {
+            
+        } else if (card && card.parentElement) {
+            card = card.parentElement;
+        }
+
+        if (title.includes('8-Bit Pipelined ALU')) {
+            card.style.display = (text === 'All Work' || text === 'VLSI / Verilog') ? '' : 'none';
+        }
+        if (title.includes('Event-Driven Cloud Alert')) {
+            card.style.display = (text === 'All Work' || text === 'Cloud') ? '' : 'none';
+        }
+        if (title.includes('Full-Stack Operational Dashboards')) {
+            card.style.display = (text === 'All Work' || text === 'Web & Software') ? '' : 'none';
+        }
+        if (title.includes('Vatiyalingam & Co Smart Inventory')) {
+            card.style.display = (text === 'All Work' || text === 'Store Ops') ? '' : 'none';
+        }
+    });
+});
+</script>
+
+<script>
+
+window.addEventListener('load', function() {
+    document.querySelectorAll('p, span, div, h1, h2, h3').forEach(el => {
+        if (el.children.length === 0 && el.textContent.includes('Store Manager')) {
+            el.textContent = el.textContent.replace(/Store Manager/g, 'Store Keeper');
+        }
+    });
+
+
+    const box = document.getElementById('exactLinksContainer');
+    const h1Title = document.querySelector('h1');
+    if (box && h1Title && h1Title.parentElement) {
+        h1Title.parentElement.appendChild(box);
+    }
+});
+
+
+document.addEventListener('click', function(e) {
+    const targetEl = e.target.closest('button, a, span');
+    if (!targetEl) return;
+
+    const text = targetEl.textContent.trim();
+
+    if (text.includes('Inventory Showcase') || text.includes('Project Showcase: Inventory System') || text.includes('Open Live Project Showcase Tab')) {
+        e.preventDefault();
+        const invSection = document.getElementById('inventory') || 
+                           document.getElementById('inventoryView') ||
+                           Array.from(document.querySelectorAll('h2, h3')).find(el => el.textContent.includes('Inventory Management'))?.closest('section, div[class*="view"], div[class*="container"], div');
+        if (invSection) {
+            invSection.style.display = 'block';
+            invSection.classList.remove('hidden');
+            invSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        return;
+    }
+
+    // B. Personal Portfolio / Back to Portfolio / J. Shanujan
+    if (text === 'Personal Portfolio' || text === 'Back to Portfolio' || text === 'J. Shanujan') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+
+    // C. About, Skills & Projects, Education, Achievements பொத்தான்கள்
+    const navMap = {
+        'About': ['about', 'J. Shanujan'],
+        'Skills & Projects': ['capabilities', 'skills', 'projects', 'Core Skills'],
+        'Education': ['education', 'Education'],
+        'Achievements': ['achievements', 'Achievements']
+    };
+
+    if (navMap[text]) {
+        e.preventDefault();
+        const keywords = navMap[text];
+        let section = null;
+        for (let key of keywords) {
+            section = document.getElementById(key);
+            if (section) break;
+        }
+        if (!section) {
+            section = Array.from(document.querySelectorAll('h1, h2, h3')).find(el => 
+                keywords.some(k => el.textContent.includes(k))
+            );
+        }
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+    }
+
+    // D. Core Skills Filter (All Work, VLSI / Verilog, Cloud, Web & Software, Store Ops)
+    const validFilters = ['All Work', 'VLSI / Verilog', 'Cloud', 'Web & Software', 'Store Ops'];
+    if (validFilters.includes(text)) {
+        e.preventDefault();
+       
+       
+        document.querySelectorAll('button').forEach(b => {
+            if (validFilters.includes(b.textContent.trim())) {
+                b.style.backgroundColor = '#f1f5f9';
+                b.style.color = '#334155';
+            }
+        });
+        targetEl.style.backgroundColor = '#0f172a';
+        targetEl.style.color = '#ffffff';
+
+      
+        document.querySelectorAll('h2, h3, h4').forEach(h => {
+            const title = h.textContent;
+            let card = h.closest('article') || h.parentElement;
+            if (card && card.parentElement && card.parentElement.children.length < 2) {
+                card = card.parentElement;
+            }
+
+            if (title.includes('8-Bit Pipelined ALU')) {
+                card.style.display = (text === 'All Work' || text === 'VLSI / Verilog') ? '' : 'none';
+            }
+            if (title.includes('Event-Driven Cloud Alert')) {
+                card.style.display = (text === 'All Work' || text === 'Cloud') ? '' : 'none';
+            }
+            if (title.includes('Full-Stack Operational Dashboards')) {
+                card.style.display = (text === 'All Work' || text === 'Web & Software') ? '' : 'none';
+            }
+            if (title.includes('Vatiyalingam & Co Smart Inventory')) {
+                card.style.display = (text === 'All Work' || text === 'Store Ops') ? '' : 'none';
+            }
+        });
+    }
+}, true);
+</script>
+<!-- Inventory Showcase & Blue Buttons Remover -->
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+    
+    document.querySelectorAll('button, a').forEach(btn => {
+        const text = btn.textContent.trim();
+        if (text.includes('Inventory Showcase') || text.includes('Project Showcase: Inventory System') || text === '+ Add SKU') {
+            btn.remove();
+        }
+    });
+
+    
+    const invSection = document.getElementById('inventory') || 
+                       document.getElementById('inventoryView') ||
+                       Array.from(document.querySelectorAll('h1, h2, h3')).find(el => 
+                           el.textContent.includes('Inventory Management')
+                       )?.closest('section, div[class*="view"], div[class*="container"], div');
+                       
+    if (invSection) {
+        invSection.remove();
+    }
+});
+</script>
