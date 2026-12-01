@@ -12,7 +12,7 @@ Welcome to my official GitHub profile! I specialize in **Verilog RTL design**, *
 
 | Project | Domain | Description | Live Demo |
 | :--- | :--- | :--- | :--- |
-| **01. Weather-Sensing Chip Design** | `VLSI · AWS Cloud` | 3D hardware visualization and cloud-integrated silicon chip architecture in Verilog HDL. Launch 3D Viewer  https://shanujan2006.github.io/Weather-Sensing-Chip-Design-AWS-Cloud-Hosted-/
+| **01. Weather-Sensing Chip Design** | `VLSI · AWS Cloud` | 3D hardware visualization and cloud-integrated silicon chip architecture in Verilog HDL.   /Launch 3D Viewer  https://shanujan2006.github.io/Weather-Sensing-Chip-Design-AWS-Cloud-Hosted-/
 | **02. NVCL Cloud Sales Pipeline** | `Cloud · Python` | Cloud-hosted operational analytics and sales pipeline management app. |Open Cloud App https://streamlit.app/
 | **03. 1,000 Math Formulas E-Book** | `EdTech · Web` | Trilingual (Tamil, English, Sinhala) visual web e-book. | Read E-Book https://shanujan2006.github.io/1000-maths-trilingual-formulas-e-book/|
 | **04. Vaitiyalingam & Co Roofing Specs** | `Store Ops · Web` | Digital curved roofing sheet specification and quotation tool. | View Specs https://shanujan2006.github.io/Vatiyalingam-Co-curved-roofing-sheet-specification/
