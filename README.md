@@ -4,7 +4,9 @@
 
 Welcome to my official GitHub profile! I specialize in **Verilog RTL design**, **Python**, **HTML**, **AI**, **Cloud Architecture**, and full-stack development, while working as a **Store Keeper** at **[N. Vaitilingam & Co. (Pvt) Ltd](https://nvclgroup.com/)**.
 
-🌐 **Personal Website:** https://shanujan2006.github.io/My-Personal-Website/ 
+🌐 **Personal Website:** https://shanujan2006.github.io/My-Personal-Website/
+
+☁️ AWS Cloud Hosted: http://54.79.76.161
 
 ---
 
